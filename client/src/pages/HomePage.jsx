@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/authentication";
 
 import usePosts from "../hooks/usePosts";
 import getPublishedDate from "../utils/getPublishedDate";
 
 function HomePage() {
   const navigate = useNavigate();
+  const { logout } = useAuth(); // ดึง logout มาใช้
+
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("");
   const [keywords, setKeywords] = useState("");
@@ -20,6 +23,7 @@ function HomePage() {
     <div>
       <div className="app-wrapper">
         <h1 className="app-title">Blog Post App</h1>
+
         <button
           onClick={() => {
             navigate("/post/create");
@@ -27,12 +31,14 @@ function HomePage() {
         >
           Create Post
         </button>
+
         {/* 
            // 🐨 Todo: Exercise #7
           //  นำ Function `logout` จาก AuthContext มา Execute ใน Prop `onClick`
         */}
-        <button>Logout</button>
+        <button onClick={logout}>Logout</button>
       </div>
+
       <div className="search-box-container">
         <div className="search-box">
           <label>
@@ -47,6 +53,7 @@ function HomePage() {
             />
           </label>
         </div>
+
         <div className="status-filter">
           <label>
             View Status
@@ -66,18 +73,21 @@ function HomePage() {
           </label>
         </div>
       </div>
+
       <div className="board">
         {!posts.length && (
           <div className="no-blog-posts-container">
             <h1>No Blog Posts</h1>
           </div>
         )}
+
         {posts.map((post) => {
           return (
             <div key={post._id} className="post">
               <h1>{post.title}</h1>
               <h2>Status: {post.status}</h2>
               <h2>Published Time: {getPublishedDate(post.published_at)}</h2>
+
               <div className="post-actions">
                 <button
                   className="view-button"
@@ -85,6 +95,7 @@ function HomePage() {
                 >
                   View post
                 </button>
+
                 <button
                   className="edit-button"
                   onClick={() => navigate(`/post/edit/${post._id}`)}
@@ -102,6 +113,7 @@ function HomePage() {
             </div>
           );
         })}
+
         {isError ? <h1>Request failed</h1> : null}
         {isLoading ? <h1>Loading ....</h1> : null}
       </div>
@@ -119,6 +131,7 @@ function HomePage() {
           </button>
         ) : null}
       </div>
+
       <div className="pages">
         {page} / {totalPages}
       </div>

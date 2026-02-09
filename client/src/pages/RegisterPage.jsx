@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { useAuth } from "../contexts/authentication";
 
 function RegisterPage() {
+  const { register } = useAuth();
+
   const [username, setUsername] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -10,12 +13,20 @@ function RegisterPage() {
     event.preventDefault();
     // 🐨 Todo: Exercise #2
     // นำ Function `register` ใน AuthContext มา Execute ใน Event Handler ตรงนี้
+
+    register({
+      username,
+      password,
+      firstName,
+      lastName,
+    });
   };
 
   return (
     <div className="register-form-container">
       <form className="register-form" onSubmit={handleSubmit}>
         <h1>Register Form</h1>
+
         <div className="input-container">
           <label>
             Username
@@ -31,6 +42,7 @@ function RegisterPage() {
             />
           </label>
         </div>
+
         <div className="input-container">
           <label>
             Password
@@ -46,6 +58,7 @@ function RegisterPage() {
             />
           </label>
         </div>
+
         <div className="input-container">
           <label>
             First Name
@@ -61,6 +74,7 @@ function RegisterPage() {
             />
           </label>
         </div>
+
         <div className="input-container">
           <label>
             Last Name
@@ -76,6 +90,7 @@ function RegisterPage() {
             />
           </label>
         </div>
+
         <div className="form-actions">
           <button type="submit">Submit</button>
         </div>

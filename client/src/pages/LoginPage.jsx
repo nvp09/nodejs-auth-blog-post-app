@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { useAuth } from "../contexts/authentication";
 
 function LoginPage() {
+  const { login } = useAuth();
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -8,12 +11,18 @@ function LoginPage() {
     event.preventDefault();
     // 🐨 Todo: Exercise #4
     //  นำ Function `login` ใน AuthContext มา Execute ใน Event Handler ตรงนี้
+
+    login({
+      username,
+      password,
+    });
   };
 
   return (
     <div className="login-form-container">
       <form className="login-form" onSubmit={handleSubmit}>
         <h1>Login Page</h1>
+
         <div className="input-container">
           <label>
             Username
@@ -29,6 +38,7 @@ function LoginPage() {
             />
           </label>
         </div>
+
         <div className="input-container">
           <label>
             Password
